@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.5 — 2026-12-03
+
+- Update Ruff to 0.17.6, the pinned SonarQube scan action (v8.5.1) and the hassfest validation action.
+- Align the CI Ruff version with the development requirements.
+- Maintenance release with no integration or firmware behavior changes.
+
 ## 1.1.4 — 2026-11-23
 
 - The integration is now in the default HACS store and the Home Assistant Marketplace. No custom repository is needed.
