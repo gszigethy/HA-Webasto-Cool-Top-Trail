@@ -1,12 +1,24 @@
 version: 2
 updates:
+  # One pull request a month for all GitHub Actions.
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # Python tools for CI. They do not change what users install.
+  # ESPHome and the Home Assistant test plugin get their own pull requests,
+  # so a break in one of them does not block the other updates.
   - package-ecosystem: pip
     directory: /
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
+      interval: monthly
+    groups:
+      dev-tools:
+        patterns: ["*"]
+        exclude-patterns:
+          - esphome
+          - pytest-homeassistant-custom-component
